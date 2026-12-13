@@ -29,6 +29,7 @@ namespace EventFlow.Services.PosterLayouts
                         column.Item().Text($"Date: {eventItem.Date:dd/MM/yyyy}");
                         column.Item().Text($"Venue: {eventItem.Venue}");
                         column.Item().Text($"Organiser: {eventItem.Organiser}");
+                        column.Item().Text($"Category: {eventItem.Category}");
                         column.Item().Text($"Ticket Price: {eventItem.TicketPrice:F2}");
                     });
                     page.Footer().AlignCenter().Text("Minimal Layout").FontColor(Colors.Red.Darken1);
