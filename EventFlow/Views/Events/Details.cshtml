@@ -1,0 +1,73 @@
+﻿@model Common.Models.Event
+
+@{
+    var sessions = (IEnumerable<Common.Models.Session>)ViewBag.Sessions;
+}
+
+<h2>@Model.Title</h2>
+
+<p class="text-muted">
+    @Model.Date.ToString("dd MMMM yyyy") | @Model.Venue
+</p>
+
+<p>@Model.Description</p>
+
+@if (TempData["message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["message"]
+    </div>
+}
+
+<hr />
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h3>Event Sessions</h3>
+
+    <a asp-action="AddSession"
+       asp-route-eventId="@Model.Id"
+       class="btn text-white"
+       style="background-color: #5D4037;">
+        + Add Session
+    </a>
+
+</div>
+
+@if (!sessions.Any())
+{
+    <p>No sessions have been added to this event.</p>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+
+        <thead style="background-color: #5D4037; color: white;">
+            <tr>
+                <th>Session</th>
+                <th>Speaker</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Room</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var session in sessions)
+            {
+                <tr>
+                    <td>@session.Title</td>
+                    <td>@session.Speaker</td>
+                    <td>@session.StartTime.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@session.EndTime.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@session.Room</td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+}
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back to Events
+</a>

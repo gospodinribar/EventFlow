@@ -1,0 +1,51 @@
+﻿@model Common.Models.Session
+
+<h2>Add Session</h2>
+
+<p class="text-muted">Event: @ViewBag.EventTitle</p>
+
+<form asp-action="AddSession" method="post">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input asp-for="EventId" type="hidden" />
+
+    <div class="mb-3">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Speaker"></label>
+        <input asp-for="Speaker" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Start Time</label>
+        <input asp-for="StartTime" type="datetime-local"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>End Time</label>
+        <input asp-for="EndTime" type="datetime-local"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Room"></label>
+        <input asp-for="Room" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn text-white"
+            style="background-color: #5D4037;">
+        Add Session
+    </button>
+
+    <a asp-action="Details"
+       asp-route-id="@Model.EventId"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
