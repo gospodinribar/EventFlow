@@ -1,8 +1,19 @@
 ﻿@model IEnumerable<Common.Models.Event>
 
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Host
+
 @{
     ViewData["Title"] = "EventFlow - Events";
     var documentUrl = TempData["DocumentUrl"] as string;
+
+    var events = Model.ToList();
+
+    string folderPath = System.IO.Path.Combine(
+        Host.WebRootPath, "documents");
+
+    string[] documents = System.IO.Directory.Exists(folderPath)
+        ? System.IO.Directory.GetFiles(folderPath, "*.pdf")
+        : Array.Empty<string>();
 }
 
 <style>
@@ -125,7 +136,7 @@
     }
 
     <!-- Check whether any events exist -->
-    @if (!Model.Any())
+    @if (!events.Any())
     {
         <div class="alert alert-info">
             No events are currently available.
@@ -136,7 +147,7 @@
     <!-- Event cards -->
     <div class="row g-4">
 
-        @foreach (var e in Model)
+        @foreach (var e in events)
         {
             <div class="col-md-6 col-lg-4">
 
@@ -291,5 +302,72 @@
         }
 
     </div>
+
+    <!-- Hosted PDFs -->
+    <hr class="my-5" />
+
+    <h2 class="fw-bold">Hosted PDFs</h2>
+
+    <p class="text-muted">
+        Browse previously published event posters and programmes.
+    </p>
+
+    @{
+        bool hasPublishedDocuments = false;
+    }
+
+    <div class="list-group">
+
+        @foreach (var document in documents)
+        {
+            string fileName = System.IO.Path.GetFileName(document);
+            string[] parts = fileName.Split('-');
+
+            if (parts.Length >= 3 &&
+                int.TryParse(parts[1], out int eventId))
+            {
+                var eventItem = events.FirstOrDefault(e => e.Id == eventId);
+
+                if (eventItem != null &&
+                    (parts[0] == "poster" || parts[0] == "programme"))
+                {
+                    hasPublishedDocuments = true;
+
+                    string documentType = parts[0] == "poster"
+                        ? "Poster"
+                        : "Programme";
+
+                    <div class="list-group-item d-flex
+                                justify-content-between
+                                align-items-center">
+
+                        <div>
+                            <strong>@eventItem.Title</strong>
+
+                            <p class="text-muted mb-0">
+                                @documentType
+                            </p>
+                        </div>
+
+                        <a href="@Url.Content("~/documents/" + Uri.EscapeDataString(fileName))"
+                           target="_blank"
+                           rel="noopener"
+                           class="btn btn-brown">
+                            View PDF
+                        </a>
+
+                    </div>
+                }
+            }
+        }
+
+    </div>
+
+    @if (!hasPublishedDocuments)
+    {
+        <div class="alert alert-info">
+            No documents have been published yet.
+        </div>
+    }
 
 </div>
